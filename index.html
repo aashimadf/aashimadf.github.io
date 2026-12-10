@@ -13,6 +13,7 @@
       --tab-face: #eeebf1;
       --panel: #fffdfa;
       --grid: #39ff14;
+      --orange: #d65a00;
     }
     * { box-sizing: border-box; }
     html {
@@ -53,9 +54,12 @@
     [hidden] { display: none !important; }
     .tabs { display: flex; gap: .25rem; }
     .primary-tabs {
-      flex-direction: column;
-      width: min(100%, 21rem);
-      margin: 2rem 12% 2.5rem auto;
+      flex-direction: row;
+      flex-wrap: nowrap;
+      width: 100%;
+      margin: 2rem 0 2.5rem;
+      overflow-x: auto;
+      padding: .25rem;
     }
     .tabs button {
       position: relative;
@@ -72,7 +76,13 @@
       padding: .65rem 1rem;
       cursor: pointer;
     }
-    .primary-tabs button { text-transform: uppercase; letter-spacing: .045em; }
+    .primary-tabs button {
+      flex: 0 0 auto;
+      white-space: nowrap;
+      text-transform: uppercase;
+      letter-spacing: .045em;
+      color: var(--orange);
+    }
     .tabs button:hover { background: #e5dfec; }
     .tabs button[aria-selected="true"] {
       background: var(--panel);
@@ -80,6 +90,7 @@
       color: var(--ink);
       box-shadow: inset 1px 1px 0 #ffffff;
     }
+    .primary-tabs button[aria-selected="true"] { color: var(--orange); }
     .tabs button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; z-index: 1; }
     section[role="tabpanel"] {
       min-height: 15rem;
@@ -112,11 +123,11 @@
       <h1>Aashima Dogra-Freitag</h1>
       <p>Journalist, Editor and Author</p>
     </header>
-    <div class="tabs primary-tabs" role="tablist" aria-label="Portfolio sections" aria-orientation="vertical">
+    <div class="tabs primary-tabs" role="tablist" aria-label="Portfolio sections" aria-orientation="horizontal">
       <button type="button" id="tab-journalism" role="tab" aria-selected="true" aria-controls="journalism">Journalism</button>
       <button type="button" id="tab-art-science" role="tab" aria-selected="false" aria-controls="art-science" tabindex="-1">Art x Science</button>
       <button type="button" id="tab-books" role="tab" aria-selected="false" aria-controls="books" tabindex="-1">Books</button>
-      <button type="button" id="tab-consultancy" role="tab" aria-selected="false" aria-controls="consultancy" tabindex="-1">Consultancy</button>
+      <button type="button" id="tab-consultancy" role="tab" aria-selected="false" aria-controls="consultancy" tabindex="-1">Consult me</button>
     </div>
     <section id="journalism" role="tabpanel" aria-labelledby="tab-journalism" tabindex="0">
       <h2>Journalism</h2>
@@ -139,7 +150,7 @@
       <p class="placeholder">Portfolio in progress.</p>
     </section>
     <section id="consultancy" role="tabpanel" aria-labelledby="tab-consultancy" tabindex="0" hidden>
-      <h2>Consultancy</h2>
+      <h2>Consult me</h2>
       <!-- Add consultancy information here. -->
       <p class="placeholder">Portfolio in progress.</p>
     </section>
