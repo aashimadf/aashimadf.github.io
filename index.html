@@ -5,40 +5,79 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aashima Dogra-Freitag | Journalist, Editor and Author</title>
   <style>
+    :root {
+      --paper: #faf8f3;
+      --ink: #242424;
+      --purple: #654380;
+      --outline: #b6a6c8;
+      --tab-face: #eeebf1;
+      --panel: #fffdfa;
+    }
+    * { box-sizing: border-box; }
     body {
-      max-width: 42rem;
+      max-width: 68rem;
       margin: 0 auto;
-      padding: 4rem 1.5rem;
-      background: #faf8f3;
-      color: #242424;
+      padding: clamp(3rem, 9vw, 8rem) 1.5rem 4rem;
+      background: var(--paper);
+      color: var(--ink);
       font: 1.15rem/1.65 Georgia, serif;
     }
     h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.1; margin: 0; }
     header p { color: #545454; margin-top: .75rem; }
-    section { margin-top: 2rem; border-top: 1px solid #d5d0c6; }
-    h2 { font-size: 1.5rem; }
-    h3 { font-size: 1.2rem; }
-    a { color: #24574e; }
+    h2 { font-size: 1.5rem; margin-top: 0; }
+    a { color: var(--purple); }
     [hidden] { display: none !important; }
-    .tabs { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin-top: 2.5rem; }
+    .tabs { display: flex; gap: .25rem; }
+    .primary-tabs {
+      flex-direction: column;
+      width: min(100%, 21rem);
+      margin: 2rem 12% 2.5rem auto;
+    }
     .tabs button {
+      position: relative;
       font: inherit;
-      color: #545454;
-      background: transparent;
-      border: 0;
-      border-bottom: 2px solid transparent;
-      padding: .5rem 0;
+      font-weight: bold;
+      line-height: 1.35;
+      text-align: left;
+      color: var(--purple);
+      background: var(--tab-face);
+      border: 1px solid var(--outline);
+      border-top: 3px solid var(--outline);
+      border-radius: 3px 3px 0 0;
+      box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #d9d3df;
+      padding: .65rem 1rem;
       cursor: pointer;
     }
-    .tabs button:hover { color: #24574e; }
-    .tabs button[aria-selected="true"] { color: #24574e; border-bottom-color: #24574e; }
-    .tabs button:focus-visible { outline: 2px solid #24574e; outline-offset: 4px; }
-    .subtabs { margin-top: .5rem; font-size: 1rem; }
-    .subpanel { margin-top: 1.5rem; }
+    .tabs button:hover { background: #e5dfec; }
+    .tabs button[aria-selected="true"] {
+      background: var(--panel);
+      border-top-color: var(--purple);
+      color: #492963;
+      box-shadow: inset 1px 1px 0 #ffffff;
+    }
+    .tabs button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; z-index: 1; }
+    section[role="tabpanel"] {
+      min-height: 15rem;
+      padding: clamp(1.25rem, 4vw, 2.5rem);
+      border: 1px solid var(--outline);
+      background: var(--panel);
+      box-shadow: inset 1px 1px 0 #ffffff, 2px 2px 0 #e7e1eb;
+    }
+    .subtabs { margin-top: 1.5rem; font-size: 1rem; flex-wrap: wrap; }
+    .subtabs button[aria-selected="true"] { border-bottom-color: var(--panel); z-index: 1; }
+    .subpanel {
+      position: relative;
+      margin-top: -1px;
+      border: 1px solid var(--outline);
+      padding: 1rem 1.25rem;
+    }
     .placeholder { color: #545454; }
-    @media (max-width: 480px) {
-      body { padding: 2.5rem 1.25rem; }
-      .tabs { gap: .25rem 1rem; font-size: 1rem; }
+    .subpanel p { margin: .25rem 0; }
+    [role="tabpanel"]:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+    @media (max-width: 600px) {
+      body { padding: 3rem 1.25rem; }
+      .primary-tabs { width: 100%; margin: 1.75rem 0 2rem; }
+      .tabs button { font-size: 1rem; }
     }
   </style>
 </head>
@@ -48,7 +87,7 @@
       <h1>Aashima Dogra-Freitag</h1>
       <p>Journalist, Editor and Author</p>
     </header>
-    <div class="tabs" role="tablist" aria-label="Portfolio sections">
+    <div class="tabs primary-tabs" role="tablist" aria-label="Portfolio sections" aria-orientation="vertical">
       <button type="button" id="tab-journalism" role="tab" aria-selected="true" aria-controls="journalism">Journalism</button>
       <button type="button" id="tab-art-science" role="tab" aria-selected="false" aria-controls="art-science" tabindex="-1">Art x Science</button>
       <button type="button" id="tab-books" role="tab" aria-selected="false" aria-controls="books" tabindex="-1">Books</button>
@@ -84,6 +123,7 @@
   <script>
     document.querySelectorAll('[role="tablist"]').forEach(function (list) {
       var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+      var vertical = list.getAttribute('aria-orientation') === 'vertical';
       function activate(tab) {
         tabs.forEach(function (item) {
           var selected = item === tab;
@@ -96,8 +136,8 @@
         tab.addEventListener('click', function () { activate(tab); });
         tab.addEventListener('keydown', function (event) {
           var next;
-          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
-          else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) next = (index + 1) % tabs.length;
+          else if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) next = (index - 1 + tabs.length) % tabs.length;
           else if (event.key === 'Home') next = 0;
           else if (event.key === 'End') next = tabs.length - 1;
           else return;
