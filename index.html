@@ -109,14 +109,74 @@
     }
     .placeholder { color: #545454; }
     .subpanel p { margin: .25rem 0; }
-    .work-list { padding-left: 1.25rem; }
-    .work-list li { margin: .75rem 0; }
-    .work-list small { display: block; color: #545454; }
+    .story-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin: .5rem 0 1.5rem;
+      padding: 0;
+      list-style: none;
+    }
+    .story-card {
+      min-width: 0;
+      height: 100%;
+      overflow: hidden;
+      background: var(--panel);
+      border: 1px solid var(--outline);
+      display: flex;
+      flex-direction: column;
+    }
+    .story-image {
+      display: grid;
+      place-items: center;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      border-bottom: 1px solid var(--outline);
+      background: linear-gradient(135deg, #eee8dd, #f8f4ec);
+      color: #686052;
+      font-size: .75rem;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+    }
+    img.story-image { display: block; object-fit: cover; }
+    .story-copy { min-width: 0; padding: 1rem; }
+    .story-copy .story-publication {
+      color: var(--orange);
+      text-transform: uppercase;
+      letter-spacing: .08em;
+      font-size: .7rem;
+      line-height: 1.5;
+      margin: 0 0 .5rem;
+    }
+    .story-headline {
+      margin: 0 0 .6rem;
+      font-size: 1.05rem;
+      font-weight: 500;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+    .story-headline a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .18em; }
+    .story-headline a:hover { color: var(--orange); }
+    .story-headline a:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+    .story-copy .story-summary {
+      font-size: .85rem;
+      color: #545454;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin: 0;
+    }
+    .story-card.is-placeholder { border-style: dashed; }
+    .story-card.is-placeholder .story-headline { color: #6b655e; }
     [role="tabpanel"]:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+    @media (max-width: 900px) {
+      .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
     @media (max-width: 600px) {
       body { padding: 3rem 1.25rem; }
       .primary-tabs { width: 100%; margin: 1.75rem 0 2rem; }
       .tabs button { font-size: 1rem; }
+      .story-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
     }
   </style>
 </head>
@@ -140,19 +200,14 @@
         <button type="button" id="tab-print" role="tab" aria-selected="false" aria-controls="print" tabindex="-1">Print</button>
       </div>
       <div class="subpanel" id="edited" role="tabpanel" aria-labelledby="tab-edited" tabindex="0">
-        <!-- Add links to edited stories here. -->
-        <p class="placeholder">Portfolio in progress.</p>
+        <ul class="story-grid" id="edited-grid" aria-label="Edited story previews"></ul>
       </div>
       <div class="subpanel" id="journalism" role="tabpanel" aria-labelledby="tab-journalism" tabindex="0" hidden>
-        <ul class="work-list">
-          <li>
-            <a href="https://www.theindiaforum.in/gender/towards-truly-inclusive-science-community-india?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai" target="_blank" rel="noopener noreferrer">Why Are There So Few Women Scientists in India?</a>
-            <small>The India Forum</small>
-          </li>
-        </ul>
+        <ul class="story-grid" id="journalism-grid" aria-label="Journalism story previews"></ul>
         <p><a href="https://aashima.contently.com/" target="_blank" rel="noopener noreferrer">Browse more journalism on my Contently portfolio</a></p>
       </div>
       <div class="subpanel" id="print" role="tabpanel" aria-labelledby="tab-print" tabindex="0" hidden>
+        <ul class="story-grid" id="print-grid" aria-label="Print story previews"></ul>
         <h3>Print Portfolio from 2010–2012</h3>
         <p>Find my print collection listed on Issuu in my Contently portfolio.</p>
         <p><a href="https://aashima.contently.com/" target="_blank" rel="noopener noreferrer">Open Contently to view the print portfolio</a></p>
@@ -176,6 +231,68 @@
     <!-- Add a contact section when you have a public email or profile to share. -->
   </main>
   <script>
+    // Replace placeholder entries with supplied story details; image is an optional URL.
+    var stories = {
+      edited: [],
+      journalism: [{
+        headline: 'Why Are There So Few Women Scientists in India?',
+        publication: 'The India Forum',
+        url: 'https://www.theindiaforum.in/gender/towards-truly-inclusive-science-community-india?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai'
+      }],
+      print: []
+    };
+    function storyCard(story) {
+      var item = document.createElement('li');
+      var card = document.createElement('article');
+      card.className = 'story-card' + (story ? '' : ' is-placeholder');
+      var image;
+      if (story && story.image) {
+        image = document.createElement('img');
+        image.src = story.image;
+        image.alt = story.imageAlt || '';
+        image.loading = 'lazy';
+        image.decoding = 'async';
+      } else {
+        image = document.createElement('div');
+        image.textContent = 'Image placeholder';
+      }
+      image.className = 'story-image';
+      card.appendChild(image);
+      var copy = document.createElement('div');
+      copy.className = 'story-copy';
+      var publication = document.createElement('p');
+      publication.className = 'story-publication';
+      publication.textContent = story && story.publication ? story.publication : 'Publication name';
+      copy.appendChild(publication);
+      var headline = document.createElement('h3');
+      headline.className = 'story-headline';
+      if (story && story.url) {
+        var link = document.createElement('a');
+        link.href = story.url;
+        link.target = '_blank';
+        link.rel = 'noopener noreferrer';
+        link.textContent = story.headline;
+        headline.appendChild(link);
+      } else {
+        headline.textContent = story && story.headline ? story.headline : 'Story headline goes here';
+      }
+      copy.appendChild(headline);
+      var summary = document.createElement('p');
+      summary.className = 'story-summary';
+      summary.textContent = story && story.summary ? story.summary : 'One-line story description goes here.';
+      if (story && story.summary) summary.title = story.summary;
+      copy.appendChild(summary);
+      card.appendChild(copy);
+      item.appendChild(card);
+      return item;
+    }
+    Object.keys(stories).forEach(function (category) {
+      var grid = document.getElementById(category + '-grid');
+      var entries = stories[category];
+      for (var i = 0; i < Math.max(6, entries.length); i++) {
+        grid.appendChild(storyCard(entries[i] || null));
+      }
+    });
     document.querySelectorAll('[role="tablist"]').forEach(function (list) {
       var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
       var vertical = list.getAttribute('aria-orientation') === 'vertical';
