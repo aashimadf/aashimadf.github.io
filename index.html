@@ -15,9 +15,31 @@
     }
     h1 { font-size: clamp(2.4rem, 7vw, 4rem); line-height: 1.1; margin: 0; }
     header p { color: #545454; margin-top: .75rem; }
-    section { margin-top: 3rem; border-top: 1px solid #d5d0c6; }
+    section { margin-top: 2rem; border-top: 1px solid #d5d0c6; }
     h2 { font-size: 1.5rem; }
+    h3 { font-size: 1.2rem; }
     a { color: #24574e; }
+    [hidden] { display: none !important; }
+    .tabs { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin-top: 2.5rem; }
+    .tabs button {
+      font: inherit;
+      color: #545454;
+      background: transparent;
+      border: 0;
+      border-bottom: 2px solid transparent;
+      padding: .5rem 0;
+      cursor: pointer;
+    }
+    .tabs button:hover { color: #24574e; }
+    .tabs button[aria-selected="true"] { color: #24574e; border-bottom-color: #24574e; }
+    .tabs button:focus-visible { outline: 2px solid #24574e; outline-offset: 4px; }
+    .subtabs { margin-top: .5rem; font-size: 1rem; }
+    .subpanel { margin-top: 1.5rem; }
+    .placeholder { color: #545454; }
+    @media (max-width: 480px) {
+      body { padding: 2.5rem 1.25rem; }
+      .tabs { gap: .25rem 1rem; font-size: 1rem; }
+    }
   </style>
 </head>
 <body>
@@ -26,12 +48,65 @@
       <h1>Aashima Dogra-Freitag</h1>
       <p>Journalist, Editor and Author</p>
     </header>
-    <section>
-      <h2>Selected work</h2>
-      <!-- Add links to articles, editing projects, or books here. -->
-      <p>Portfolio in progress.</p>
+    <div class="tabs" role="tablist" aria-label="Portfolio sections">
+      <button type="button" id="tab-journalism" role="tab" aria-selected="true" aria-controls="journalism">Journalism</button>
+      <button type="button" id="tab-art-science" role="tab" aria-selected="false" aria-controls="art-science" tabindex="-1">Art x Science</button>
+      <button type="button" id="tab-books" role="tab" aria-selected="false" aria-controls="books" tabindex="-1">Books</button>
+      <button type="button" id="tab-consultancy" role="tab" aria-selected="false" aria-controls="consultancy" tabindex="-1">Consultancy</button>
+    </div>
+    <section id="journalism" role="tabpanel" aria-labelledby="tab-journalism" tabindex="0">
+      <h2>Journalism</h2>
+      <div class="tabs subtabs" role="tablist" aria-label="Journalism sections">
+        <button type="button" id="tab-edited" role="tab" aria-selected="true" aria-controls="edited">Stories I've edited</button>
+      </div>
+      <div class="subpanel" id="edited" role="tabpanel" aria-labelledby="tab-edited" tabindex="0">
+        <!-- Add links to edited stories here. -->
+        <p class="placeholder">Portfolio in progress.</p>
+      </div>
+    </section>
+    <section id="art-science" role="tabpanel" aria-labelledby="tab-art-science" tabindex="0" hidden>
+      <h2>Art x Science</h2>
+      <!-- Add Art x Science projects here. -->
+      <p class="placeholder">Portfolio in progress.</p>
+    </section>
+    <section id="books" role="tabpanel" aria-labelledby="tab-books" tabindex="0" hidden>
+      <h2>Books</h2>
+      <!-- Add books here. -->
+      <p class="placeholder">Portfolio in progress.</p>
+    </section>
+    <section id="consultancy" role="tabpanel" aria-labelledby="tab-consultancy" tabindex="0" hidden>
+      <h2>Consultancy</h2>
+      <!-- Add consultancy information here. -->
+      <p class="placeholder">Portfolio in progress.</p>
     </section>
     <!-- Add a contact section when you have a public email or profile to share. -->
   </main>
+  <script>
+    document.querySelectorAll('[role="tablist"]').forEach(function (list) {
+      var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+      function activate(tab) {
+        tabs.forEach(function (item) {
+          var selected = item === tab;
+          item.setAttribute('aria-selected', String(selected));
+          item.tabIndex = selected ? 0 : -1;
+          document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
+        });
+      }
+      tabs.forEach(function (tab, index) {
+        tab.addEventListener('click', function () { activate(tab); });
+        tab.addEventListener('keydown', function (event) {
+          var next;
+          if (event.key === 'ArrowRight') next = (index + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft') next = (index - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') next = 0;
+          else if (event.key === 'End') next = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          activate(tabs[next]);
+          tabs[next].focus();
+        });
+      });
+    });
+  </script>
 </body>
 </html>
