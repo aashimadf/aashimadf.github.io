@@ -139,6 +139,8 @@
       text-transform: uppercase;
     }
     img.story-image { display: block; object-fit: cover; }
+    video.story-image { display: block; object-fit: contain; background: #161616; }
+    video.story-image:focus-visible { outline: 2px solid var(--purple); outline-offset: -3px; }
     .story-copy { min-width: 0; padding: 1rem; }
     .story-copy .story-publication {
       color: var(--orange);
@@ -231,7 +233,8 @@
     <!-- Add a contact section when you have a public email or profile to share. -->
   </main>
   <script>
-    // Replace placeholder entries with supplied story details; image is an optional URL.
+    // Each story supports image (including GIF), or a direct video URL (MP4/WebM).
+    // Optional video fields: poster, captions (WebVTT), captionLanguage, captionLabel.
     var stories = {
       edited: [],
       journalism: [{
@@ -246,7 +249,32 @@
       var card = document.createElement('article');
       card.className = 'story-card' + (story ? '' : ' is-placeholder');
       var image;
-      if (story && story.image) {
+      if (story && story.video) {
+        image = document.createElement('video');
+        image.src = story.video;
+        image.controls = true;
+        image.playsInline = true;
+        image.preload = 'none';
+        image.setAttribute('aria-label', story.headline ? 'Video preview: ' + story.headline : 'Story video preview');
+        if (story.poster || story.image) image.poster = story.poster || story.image;
+        if (story.captions) {
+          var track = document.createElement('track');
+          track.kind = 'captions';
+          track.src = story.captions;
+          track.srclang = story.captionLanguage || 'en';
+          track.label = story.captionLabel || 'Captions';
+          image.appendChild(track);
+        }
+        var fallback = document.createElement('a');
+        fallback.href = story.video;
+        fallback.textContent = 'Open video';
+        image.appendChild(fallback);
+        image.addEventListener('play', function () {
+          document.querySelectorAll('video.story-image').forEach(function (other) {
+            if (other !== image) other.pause();
+          });
+        });
+      } else if (story && story.image) {
         image = document.createElement('img');
         image.src = story.image;
         image.alt = story.imageAlt || '';
@@ -254,7 +282,7 @@
         image.decoding = 'async';
       } else {
         image = document.createElement('div');
-        image.textContent = 'Image placeholder';
+        image.textContent = 'Image / GIF / video';
       }
       image.className = 'story-image';
       card.appendChild(image);
@@ -297,6 +325,7 @@
       var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
       var vertical = list.getAttribute('aria-orientation') === 'vertical';
       function activate(tab) {
+        document.querySelectorAll('video.story-image').forEach(function (video) { video.pause(); });
         tabs.forEach(function (item) {
           var selected = item === tab;
           item.setAttribute('aria-selected', String(selected));
