@@ -6,176 +6,110 @@
   <title>Aashima Dogra-Freitag | Journalist, Editor and Author</title>
   <style>
     :root {
-      --paper: #f5efe5;
-      --ink: #111111;
-      --purple: #654380;
-      --outline: #b6a6c8;
-      --tab-face: #eeebf1;
-      --panel: #fffdfa;
-      --grid: #39ff14;
-      --orange: #d65a00;
+      --paper: #f5efe5; --ink: #111111; --purple: #654380;
+      --outline: #b6a6c8; --tab-face: #eeebf1; --panel: #fffdfa;
+      --grid: #39ff14; --orange: #d65a00; --pink: #ff1493;
     }
     * { box-sizing: border-box; }
     html {
-      min-height: 100%;
-      background-color: var(--paper);
+      min-height: 100%; background-color: var(--paper);
       background-image:
         repeating-linear-gradient(0deg, transparent 0, transparent 99px, var(--grid) 99px, var(--grid) 100px),
         repeating-linear-gradient(90deg, transparent 0, transparent 99px, var(--grid) 99px, var(--grid) 100px);
       background-position: center top;
     }
     body {
-      position: relative;
-      isolation: isolate;
-      max-width: 68rem;
-      margin: 0 auto;
-      padding: clamp(3rem, 9vw, 8rem) 1.5rem 4rem;
-      color: var(--ink);
-      font: 1.15rem/1.65 Arial, Helvetica, sans-serif;
-      -webkit-font-smoothing: antialiased;
+      position: relative; isolation: isolate; max-width: 68rem; margin: 0 auto;
+      padding: clamp(3rem, 9vw, 8rem) 1.5rem 4rem; color: var(--ink);
+      font: 1.15rem/1.65 Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased;
     }
-    /* Lightweight paper grain, without an external image or font dependency. */
     body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
+      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background-image:
         radial-gradient(ellipse at 18% 24%, rgba(255,255,255,.38), transparent 55%),
         radial-gradient(ellipse at 82% 72%, rgba(177,145,105,.07), transparent 60%),
         repeating-radial-gradient(circle at 23% 41%, rgba(94,71,42,.055) 0 .45px, transparent .7px 3px),
         repeating-linear-gradient(117deg, rgba(255,255,255,.16) 0 1px, transparent 1px 5px);
     }
-    h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; margin: 0; }
-    header p { color: #545454; margin-top: .75rem; }
+    h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; margin: 0; color: var(--pink); }
+    .header-line { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; }
+    .header-line h1 { min-width: 0; }
+    .header-location { flex: 0 0 auto; margin: 0; color: #000; font-size: 1rem; text-align: right; white-space: nowrap; }
+    header > p { color: #545454; margin-top: .75rem; }
     h2 { font-size: 1.5rem; font-weight: 500; margin-top: 0; }
     a { color: var(--purple); }
     [hidden] { display: none !important; }
+    .menu-toggle {
+      position: fixed; top: 1rem; left: 1rem; z-index: 5;
+      display: grid; place-content: center; gap: 5px; width: 46px; height: 46px;
+      padding: 10px; border: 1px solid var(--ink); background: var(--paper); cursor: pointer;
+    }
+    .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); }
+    .menu-toggle:focus-visible, .side-menu button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+    .side-menu {
+      position: fixed; inset: 0 auto 0 0; width: min(21rem, 88vw); height: 100dvh;
+      max-height: none; max-width: none; margin: 0; padding: 1.5rem;
+      border: 0; border-right: 1px solid var(--ink); background: var(--paper); color: var(--ink);
+      box-shadow: 8px 0 30px rgba(0,0,0,.12); overflow-y: auto;
+    }
+    .side-menu::backdrop { background: rgba(0,0,0,.25); }
+    .menu-close { display: block; margin: 0 0 2rem auto; border: 0; background: transparent; font: inherit; cursor: pointer; color: var(--ink); padding: .5rem; }
+    .menu-title { color: var(--pink); font-size: 1.4rem; line-height: 1.2; margin: 0 0 2rem; }
+    .side-menu nav { display: flex; flex-direction: column; }
+    .side-menu nav button {
+      text-align: left; font: inherit; font-size: 1rem; text-transform: uppercase; letter-spacing: .045em;
+      padding: 1rem 0; background: transparent; color: var(--orange); border: 0; border-top: 1px solid var(--outline); cursor: pointer;
+    }
+    .side-menu nav button:last-child { border-bottom: 1px solid var(--outline); }
+    .side-menu nav button:hover { color: var(--ink); }
     .tabs { display: flex; gap: .25rem; }
-    .primary-tabs {
-      flex-direction: row;
-      flex-wrap: nowrap;
-      width: 100%;
-      margin: 2rem 0 2.5rem;
-      overflow-x: auto;
-      padding: .25rem;
-    }
+    .primary-tabs { flex-direction: row; flex-wrap: nowrap; width: 100%; margin: 2rem 0 2.5rem; overflow-x: auto; padding: .25rem; }
     .tabs button {
-      position: relative;
-      font: inherit;
-      font-weight: 500;
-      line-height: 1.35;
-      text-align: left;
-      color: var(--ink);
-      background: var(--tab-face);
-      border: 1px solid var(--outline);
-      border-top: 3px solid var(--outline);
-      border-radius: 3px 3px 0 0;
-      box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #d9d3df;
-      padding: .65rem 1rem;
-      cursor: pointer;
+      position: relative; font: inherit; font-weight: 500; line-height: 1.35; text-align: left;
+      color: var(--ink); background: var(--tab-face); border: 1px solid var(--outline);
+      border-top: 3px solid var(--outline); border-radius: 3px 3px 0 0;
+      box-shadow: inset 1px 1px 0 #ffffff, inset -1px -1px 0 #d9d3df; padding: .65rem 1rem; cursor: pointer;
     }
-    .primary-tabs button {
-      flex: 0 0 auto;
-      white-space: nowrap;
-      text-transform: uppercase;
-      letter-spacing: .045em;
-      color: var(--orange);
-    }
+    .primary-tabs button { flex: 0 0 auto; white-space: nowrap; text-transform: uppercase; letter-spacing: .045em; color: var(--orange); }
     .tabs button:hover { background: #e5dfec; }
-    .tabs button[aria-selected="true"] {
-      background: var(--panel);
-      border-top-color: var(--purple);
-      color: var(--ink);
-      box-shadow: inset 1px 1px 0 #ffffff;
-    }
+    .tabs button[aria-selected="true"] { background: var(--panel); border-top-color: var(--purple); color: var(--ink); box-shadow: inset 1px 1px 0 #ffffff; }
     .primary-tabs button[aria-selected="true"] { color: var(--orange); }
     .tabs button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; z-index: 1; }
     section[role="tabpanel"] {
-      min-height: 15rem;
-      padding: clamp(1.25rem, 4vw, 2.5rem);
-      border: 1px solid var(--outline);
-      background: var(--panel);
-      box-shadow: inset 1px 1px 0 #ffffff, 2px 2px 0 #e7e1eb;
+      min-height: 15rem; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--outline);
+      background: var(--panel); box-shadow: inset 1px 1px 0 #ffffff, 2px 2px 0 #e7e1eb;
     }
     .subtabs { margin-top: 1.5rem; font-size: 1rem; flex-wrap: wrap; }
     .subtabs button[aria-selected="true"] { border-bottom-color: var(--panel); z-index: 1; }
-    .subpanel {
-      position: relative;
-      margin-top: -1px;
-      border: 1px solid var(--outline);
-      padding: 1rem 1.25rem;
-    }
+    .subpanel { position: relative; margin-top: -1px; border: 1px solid var(--outline); padding: 1rem 1.25rem; }
     .placeholder { color: #545454; }
     .subpanel p { margin: .25rem 0; }
-    .story-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 1.5rem;
-      margin: .5rem 0 1.5rem;
-      padding: 0;
-      list-style: none;
-    }
-    .story-card {
-      min-width: 0;
-      height: 100%;
-      overflow: hidden;
-      background: var(--panel);
-      border: 1px solid var(--outline);
-      display: flex;
-      flex-direction: column;
-    }
+    .story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: .5rem 0 1.5rem; padding: 0; list-style: none; }
+    .story-card { min-width: 0; height: 100%; overflow: hidden; background: var(--panel); border: 1px solid var(--outline); display: flex; flex-direction: column; }
     .story-image {
-      display: grid;
-      place-items: center;
-      width: 100%;
-      aspect-ratio: 16 / 10;
-      border-bottom: 1px solid var(--outline);
-      background: linear-gradient(135deg, #eee8dd, #f8f4ec);
-      color: #686052;
-      font-size: .75rem;
-      letter-spacing: .12em;
-      text-transform: uppercase;
+      display: grid; place-items: center; width: 100%; aspect-ratio: 16 / 10;
+      border-bottom: 1px solid var(--outline); background: linear-gradient(135deg, #eee8dd, #f8f4ec);
+      color: #686052; font-size: .75rem; letter-spacing: .12em; text-transform: uppercase;
     }
     img.story-image { display: block; object-fit: cover; }
     video.story-image { display: block; object-fit: contain; background: #161616; }
     video.story-image:focus-visible { outline: 2px solid var(--purple); outline-offset: -3px; }
     .story-copy { min-width: 0; padding: 1rem; }
-    .story-copy .story-publication {
-      color: var(--orange);
-      text-transform: uppercase;
-      letter-spacing: .08em;
-      font-size: .7rem;
-      line-height: 1.5;
-      margin: 0 0 .5rem;
-    }
-    .story-headline {
-      margin: 0 0 .6rem;
-      font-size: 1.05rem;
-      font-weight: 500;
-      line-height: 1.35;
-      overflow-wrap: anywhere;
-    }
+    .story-copy .story-publication { color: var(--orange); text-transform: uppercase; letter-spacing: .08em; font-size: .7rem; line-height: 1.5; margin: 0 0 .5rem; }
+    .story-headline { margin: 0 0 .6rem; font-size: 1.05rem; font-weight: 500; line-height: 1.35; overflow-wrap: anywhere; }
     .story-headline a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .18em; }
     .story-headline a:hover { color: var(--orange); }
     .story-headline a:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
-    .story-copy .story-summary {
-      font-size: .85rem;
-      color: #545454;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      margin: 0;
-    }
+    .story-copy .story-summary { font-size: .85rem; color: #545454; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
     .story-card.is-placeholder { border-style: dashed; }
     .story-card.is-placeholder .story-headline { color: #6b655e; }
     [role="tabpanel"]:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
-    @media (max-width: 900px) {
-      .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    }
+    @media (max-width: 900px) { .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) {
-      body { padding: 3rem 1.25rem; }
+      body { padding: 5rem 1.25rem 3rem; }
+      .header-line { gap: .5rem; }
+      .header-line h1 { font-size: clamp(1rem, 4.2vw, 1.65rem); white-space: nowrap; }
+      .header-location { font-size: clamp(.65rem, 2vw, .85rem); }
       .primary-tabs { width: 100%; margin: 1.75rem 0 2rem; }
       .tabs button { font-size: 1rem; }
       .story-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -183,9 +117,23 @@
   </style>
 </head>
 <body>
+  <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open side menu" aria-controls="side-menu" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  <dialog class="side-menu" id="side-menu" aria-labelledby="menu-title">
+    <button type="button" class="menu-close" id="menu-close" aria-label="Close side menu">Close ×</button>
+    <p class="menu-title" id="menu-title">Aashima Dogra-Freitag</p>
+    <nav aria-label="Side navigation">
+      <button type="button" data-tab="tab-reports">Reports</button>
+      <button type="button" data-tab="tab-art-science">Art x Science</button>
+      <button type="button" data-tab="tab-books">Books</button>
+      <button type="button" data-tab="tab-consultancy">Consult me</button>
+    </nav>
+  </dialog>
   <main>
     <header>
-      <h1>Aashima Dogra-Freitag</h1>
+      <div class="header-line">
+        <h1>Aashima Dogra-Freitag</h1>
+        <p class="header-location">Austria/India</p>
+      </div>
       <p>Journalist, Editor and Author</p>
     </header>
     <div class="tabs primary-tabs" role="tablist" aria-label="Portfolio sections" aria-orientation="horizontal">
@@ -217,20 +165,16 @@
     </section>
     <section id="art-science" role="tabpanel" aria-labelledby="tab-art-science" tabindex="0" hidden>
       <h2>Art x Science</h2>
-      <!-- Add Art x Science projects here. -->
       <p class="placeholder">Portfolio in progress.</p>
     </section>
     <section id="books" role="tabpanel" aria-labelledby="tab-books" tabindex="0" hidden>
       <h2>Books</h2>
-      <!-- Add books here. -->
       <p class="placeholder">Portfolio in progress.</p>
     </section>
     <section id="consultancy" role="tabpanel" aria-labelledby="tab-consultancy" tabindex="0" hidden>
       <h2>Consult me</h2>
-      <!-- Add consultancy information here. -->
       <p class="placeholder">Portfolio in progress.</p>
     </section>
-    <!-- Add a contact section when you have a public email or profile to share. -->
   </main>
   <script>
     // Each story supports image (including GIF), or a direct video URL (MP4/WebM).
@@ -259,67 +203,39 @@
         if (story.poster || story.image) image.poster = story.poster || story.image;
         if (story.captions) {
           var track = document.createElement('track');
-          track.kind = 'captions';
-          track.src = story.captions;
-          track.srclang = story.captionLanguage || 'en';
-          track.label = story.captionLabel || 'Captions';
+          track.kind = 'captions'; track.src = story.captions;
+          track.srclang = story.captionLanguage || 'en'; track.label = story.captionLabel || 'Captions';
           image.appendChild(track);
         }
         var fallback = document.createElement('a');
-        fallback.href = story.video;
-        fallback.textContent = 'Open video';
-        image.appendChild(fallback);
+        fallback.href = story.video; fallback.textContent = 'Open video'; image.appendChild(fallback);
         image.addEventListener('play', function () {
-          document.querySelectorAll('video.story-image').forEach(function (other) {
-            if (other !== image) other.pause();
-          });
+          document.querySelectorAll('video.story-image').forEach(function (other) { if (other !== image) other.pause(); });
         });
       } else if (story && story.image) {
-        image = document.createElement('img');
-        image.src = story.image;
-        image.alt = story.imageAlt || '';
-        image.loading = 'lazy';
-        image.decoding = 'async';
+        image = document.createElement('img'); image.src = story.image;
+        image.alt = story.imageAlt || ''; image.loading = 'lazy'; image.decoding = 'async';
       } else {
-        image = document.createElement('div');
-        image.textContent = 'Image / GIF / video';
+        image = document.createElement('div'); image.textContent = 'Image / GIF / video';
       }
-      image.className = 'story-image';
-      card.appendChild(image);
-      var copy = document.createElement('div');
-      copy.className = 'story-copy';
-      var publication = document.createElement('p');
-      publication.className = 'story-publication';
-      publication.textContent = story && story.publication ? story.publication : 'Publication name';
-      copy.appendChild(publication);
-      var headline = document.createElement('h3');
-      headline.className = 'story-headline';
+      image.className = 'story-image'; card.appendChild(image);
+      var copy = document.createElement('div'); copy.className = 'story-copy';
+      var publication = document.createElement('p'); publication.className = 'story-publication';
+      publication.textContent = story && story.publication ? story.publication : 'Publication name'; copy.appendChild(publication);
+      var headline = document.createElement('h3'); headline.className = 'story-headline';
       if (story && story.url) {
-        var link = document.createElement('a');
-        link.href = story.url;
-        link.target = '_blank';
-        link.rel = 'noopener noreferrer';
-        link.textContent = story.headline;
-        headline.appendChild(link);
-      } else {
-        headline.textContent = story && story.headline ? story.headline : 'Story headline goes here';
-      }
+        var link = document.createElement('a'); link.href = story.url; link.target = '_blank';
+        link.rel = 'noopener noreferrer'; link.textContent = story.headline; headline.appendChild(link);
+      } else { headline.textContent = story && story.headline ? story.headline : 'Story headline goes here'; }
       copy.appendChild(headline);
-      var summary = document.createElement('p');
-      summary.className = 'story-summary';
+      var summary = document.createElement('p'); summary.className = 'story-summary';
       summary.textContent = story && story.summary ? story.summary : 'One-line story description goes here.';
       if (story && story.summary) summary.title = story.summary;
-      copy.appendChild(summary);
-      card.appendChild(copy);
-      item.appendChild(card);
-      return item;
+      copy.appendChild(summary); card.appendChild(copy); item.appendChild(card); return item;
     }
     Object.keys(stories).forEach(function (category) {
-      var grid = document.getElementById(category + '-grid');
-      var entries = stories[category];
-      for (var i = 0; i < Math.max(6, entries.length); i++) {
-        grid.appendChild(storyCard(entries[i] || null));
-      }
+      var grid = document.getElementById(category + '-grid'); var entries = stories[category];
+      for (var i = 0; i < Math.max(6, entries.length); i++) grid.appendChild(storyCard(entries[i] || null));
     });
     document.querySelectorAll('[role="tablist"]').forEach(function (list) {
       var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
@@ -327,8 +243,7 @@
       function activate(tab) {
         document.querySelectorAll('video.story-image').forEach(function (video) { video.pause(); });
         tabs.forEach(function (item) {
-          var selected = item === tab;
-          item.setAttribute('aria-selected', String(selected));
+          var selected = item === tab; item.setAttribute('aria-selected', String(selected));
           item.tabIndex = selected ? 0 : -1;
           document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
         });
@@ -342,10 +257,26 @@
           else if (event.key === 'Home') next = 0;
           else if (event.key === 'End') next = tabs.length - 1;
           else return;
-          event.preventDefault();
-          activate(tabs[next]);
-          tabs[next].focus();
+          event.preventDefault(); activate(tabs[next]); tabs[next].focus();
         });
+      });
+    });
+    var menu = document.getElementById('side-menu');
+    var menuToggle = document.getElementById('menu-toggle');
+    menuToggle.addEventListener('click', function () {
+      menu.showModal(); menuToggle.setAttribute('aria-expanded', 'true');
+    });
+    document.getElementById('menu-close').addEventListener('click', function () { menu.close(); });
+    menu.addEventListener('close', function () { menuToggle.setAttribute('aria-expanded', 'false'); });
+    menu.addEventListener('click', function (event) {
+      if (event.target !== menu) return;
+      var rect = menu.getBoundingClientRect();
+      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) menu.close();
+    });
+    menu.querySelectorAll('[data-tab]').forEach(function (button) {
+      button.addEventListener('click', function () {
+        var tab = document.getElementById(button.getAttribute('data-tab'));
+        tab.click(); menu.close(); tab.focus();
       });
     });
   </script>
