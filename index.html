@@ -9,6 +9,7 @@
       --paper: #f5efe5; --ink: #111111; --purple: #654380;
       --outline: #b6a6c8; --tab-face: #eeebf1; --panel: #fffdfa;
       --grid: #39ff14; --orange: #d65a00; --pink: #ff1493;
+      --rail-width: 4.5rem;
     }
     * { box-sizing: border-box; }
     html {
@@ -19,10 +20,11 @@
       background-position: center top;
     }
     body {
-      position: relative; isolation: isolate; max-width: 68rem; margin: 0 auto;
+      position: relative; isolation: isolate; margin: 0 0 0 var(--rail-width);
       padding: clamp(3rem, 9vw, 8rem) 1.5rem 4rem; color: var(--ink);
       font: 1.15rem/1.65 Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased;
     }
+    main { max-width: 65rem; margin: 0 auto; }
     body::before {
       content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
       background-image:
@@ -39,15 +41,23 @@
     h2 { font-size: 1.5rem; font-weight: 500; margin-top: 0; }
     a { color: var(--purple); }
     [hidden] { display: none !important; }
+    .menu-rail {
+      position: fixed; inset: 0 auto 0 0; z-index: 5; width: var(--rail-width);
+      height: 100dvh; display: flex; align-items: center; flex-direction: column;
+      padding: 1rem 0; border-right: 1px solid var(--ink); background: var(--paper);
+    }
+    .menu-rail-label {
+      margin: auto 0; writing-mode: vertical-rl; text-orientation: mixed;
+      text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; color: var(--ink);
+    }
     .menu-toggle {
-      position: fixed; top: 1rem; left: 1rem; z-index: 5;
-      display: grid; place-content: center; gap: 5px; width: 46px; height: 46px;
-      padding: 10px; border: 1px solid var(--ink); background: var(--paper); cursor: pointer;
+      display: grid; flex: 0 0 auto; place-content: center; gap: 5px; width: 44px; height: 46px;
+      padding: 10px; border: 0; background: transparent; cursor: pointer;
     }
     .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); }
     .menu-toggle:focus-visible, .side-menu button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
     .side-menu {
-      position: fixed; inset: 0 auto 0 0; width: min(21rem, 88vw); height: 100dvh;
+      position: fixed; inset: 0 auto 0 var(--rail-width); width: min(21rem, calc(100vw - var(--rail-width))); height: 100dvh;
       max-height: none; max-width: none; margin: 0; padding: 1.5rem;
       border: 0; border-right: 1px solid var(--ink); background: var(--paper); color: var(--ink);
       box-shadow: 8px 0 30px rgba(0,0,0,.12); overflow-y: auto;
@@ -106,10 +116,11 @@
     [role="tabpanel"]:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
     @media (max-width: 900px) { .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) {
-      body { padding: 5rem 1.25rem 3rem; }
+      :root { --rail-width: 3rem; }
+      body { padding: 3rem .75rem; }
       .header-line { gap: .5rem; }
-      .header-line h1 { font-size: clamp(1rem, 4.2vw, 1.65rem); white-space: nowrap; }
-      .header-location { font-size: clamp(.65rem, 2vw, .85rem); }
+      .header-line h1 { font-size: clamp(.8rem, 3.3vw, 1.5rem); white-space: nowrap; }
+      .header-location { font-size: clamp(.6rem, 1.8vw, .8rem); }
       .primary-tabs { width: 100%; margin: 1.75rem 0 2rem; }
       .tabs button { font-size: 1rem; }
       .story-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; }
@@ -117,12 +128,15 @@
   </style>
 </head>
 <body>
-  <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open side menu" aria-controls="side-menu" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+  <aside class="menu-rail" aria-label="Menu column">
+    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open side menu" aria-controls="side-menu" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
+    <span class="menu-rail-label" aria-hidden="true">Menu</span>
+  </aside>
   <dialog class="side-menu" id="side-menu" aria-labelledby="menu-title">
     <button type="button" class="menu-close" id="menu-close" aria-label="Close side menu">Close ×</button>
     <p class="menu-title" id="menu-title">Aashima Dogra-Freitag</p>
     <nav aria-label="Side navigation">
-      <button type="button" data-tab="tab-reports">Reports</button>
+      <button type="button" data-tab="tab-reports">Clips</button>
       <button type="button" data-tab="tab-art-science">Art x Science</button>
       <button type="button" data-tab="tab-books">Books</button>
       <button type="button" data-tab="tab-consultancy">Consult me</button>
@@ -137,23 +151,20 @@
       <p>Journalist, Editor and Author</p>
     </header>
     <div class="tabs primary-tabs" role="tablist" aria-label="Portfolio sections" aria-orientation="horizontal">
-      <button type="button" id="tab-reports" role="tab" aria-selected="true" aria-controls="reports">Reports</button>
+      <button type="button" id="tab-reports" role="tab" aria-selected="true" aria-controls="reports">Clips</button>
       <button type="button" id="tab-art-science" role="tab" aria-selected="false" aria-controls="art-science" tabindex="-1">Art x Science</button>
       <button type="button" id="tab-books" role="tab" aria-selected="false" aria-controls="books" tabindex="-1">Books</button>
       <button type="button" id="tab-consultancy" role="tab" aria-selected="false" aria-controls="consultancy" tabindex="-1">Consult me</button>
     </div>
     <section id="reports" role="tabpanel" aria-labelledby="tab-reports" tabindex="0">
-      <h2>Reports</h2>
-      <div class="tabs subtabs" role="tablist" aria-label="Reports sections" aria-orientation="horizontal">
-        <button type="button" id="tab-edited" role="tab" aria-selected="true" aria-controls="edited">Stories I've edited</button>
-        <button type="button" id="tab-journalism" role="tab" aria-selected="false" aria-controls="journalism" tabindex="-1">Journalism</button>
+      <h2>Clips</h2>
+      <div class="tabs subtabs" role="tablist" aria-label="Clips sections" aria-orientation="horizontal">
+        <button type="button" id="tab-journalism" role="tab" aria-selected="true" aria-controls="journalism">Online</button>
         <button type="button" id="tab-print" role="tab" aria-selected="false" aria-controls="print" tabindex="-1">Print</button>
+        <button type="button" id="tab-edited" role="tab" aria-selected="false" aria-controls="edited" tabindex="-1">Stories I've edited</button>
       </div>
-      <div class="subpanel" id="edited" role="tabpanel" aria-labelledby="tab-edited" tabindex="0">
-        <ul class="story-grid" id="edited-grid" aria-label="Edited story previews"></ul>
-      </div>
-      <div class="subpanel" id="journalism" role="tabpanel" aria-labelledby="tab-journalism" tabindex="0" hidden>
-        <ul class="story-grid" id="journalism-grid" aria-label="Journalism story previews"></ul>
+      <div class="subpanel" id="journalism" role="tabpanel" aria-labelledby="tab-journalism" tabindex="0">
+        <ul class="story-grid" id="journalism-grid" aria-label="Online story previews"></ul>
         <p><a href="https://aashima.contently.com/" target="_blank" rel="noopener noreferrer">Browse more journalism on my Contently portfolio</a></p>
       </div>
       <div class="subpanel" id="print" role="tabpanel" aria-labelledby="tab-print" tabindex="0" hidden>
@@ -161,6 +172,9 @@
         <h3>Print Portfolio from 2010–2012</h3>
         <p>Find my print collection listed on Issuu in my Contently portfolio.</p>
         <p><a href="https://aashima.contently.com/" target="_blank" rel="noopener noreferrer">Open Contently to view the print portfolio</a></p>
+      </div>
+      <div class="subpanel" id="edited" role="tabpanel" aria-labelledby="tab-edited" tabindex="0" hidden>
+        <ul class="story-grid" id="edited-grid" aria-label="Edited story previews"></ul>
       </div>
     </section>
     <section id="art-science" role="tabpanel" aria-labelledby="tab-art-science" tabindex="0" hidden>
