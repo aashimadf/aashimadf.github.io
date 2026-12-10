@@ -10,6 +10,7 @@
       --outline: #b6a6c8; --tab-face: #eeebf1; --panel: #fffdfa;
       --grid: #39ff14; --orange: #d65a00; --pink: #ff1493;
       --rail-width: 4.5rem;
+      --charcoal: #1c1c1c;
     }
     * { box-sizing: border-box; }
     html {
@@ -114,6 +115,24 @@
     .story-card.is-placeholder { border-style: dashed; }
     .story-card.is-placeholder .story-headline { color: #6b655e; }
     [role="tabpanel"]:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
+    /* Charcoal content space; cream cards retain dark, readable text. */
+    main > section[role="tabpanel"] {
+      background: var(--charcoal); color: var(--paper); border-color: #444;
+      box-shadow: none; color-scheme: dark;
+    }
+    .subpanel { background: transparent; border-color: #555; }
+    .subtabs button { background: #2b2b2b; color: var(--paper); border-color: #555; box-shadow: none; }
+    .subtabs button:hover { background: #383838; }
+    .subtabs button[aria-selected="true"] {
+      background: var(--charcoal); color: var(--paper); border-top-color: var(--grid);
+      border-bottom-color: var(--charcoal); box-shadow: none;
+    }
+    .subtabs button:focus-visible, main > section[role="tabpanel"]:focus-visible, .subpanel:focus-visible { outline-color: var(--grid); }
+    main > section[role="tabpanel"] > .placeholder { color: #c9c2b9; }
+    .subpanel > p > a { color: var(--paper); text-underline-offset: .2em; }
+    .subpanel > p > a:hover { color: var(--grid); }
+    .subpanel > p > a:focus-visible { outline: 2px solid var(--grid); outline-offset: 3px; }
+    .story-card { color: var(--ink); color-scheme: light; }
     @media (max-width: 900px) { .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
     @media (max-width: 600px) {
       :root { --rail-width: 3rem; }
