@@ -11,7 +11,7 @@
       --grid: #39ff14; --orange: #d65a00; --pink: #ff1493;
       --rail-width: 4.5rem;
       --charcoal: #1c1c1c;
-      --lavender: #d8c8eb; --lavender-hover: #ccb7e3; --lavender-selected: #bfa7db;
+      --tab-hover: #eadfce;
     }
     * { box-sizing: border-box; }
     html {
@@ -82,11 +82,14 @@
       border-top: 3px solid var(--outline); border-radius: 14px;
       padding: .65rem 1rem; cursor: pointer;
     }
-    .primary-tabs button { flex: 0 0 auto; white-space: nowrap; text-transform: uppercase; letter-spacing: .045em; color: var(--orange); background: var(--lavender); }
+    .primary-tabs button {
+      flex: 0 0 auto; white-space: nowrap; text-transform: uppercase; letter-spacing: .045em;
+      color: var(--ink); background: var(--paper); border-color: #c9c1b4;
+    }
     .tabs button:hover { background: #e5dfec; }
-    .primary-tabs button:hover { background: var(--lavender-hover); }
+    .primary-tabs button:hover { background: var(--tab-hover); }
     .tabs button[aria-selected="true"] { background: var(--panel); border-top-color: var(--purple); color: var(--ink); }
-    .primary-tabs button[aria-selected="true"] { color: var(--orange); background: var(--lavender-selected); }
+    .primary-tabs button[aria-selected="true"] { color: var(--ink); background: var(--orange); border-color: var(--orange); }
     .tabs button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; z-index: 1; }
     section[role="tabpanel"] {
       min-height: 15rem; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--outline);
