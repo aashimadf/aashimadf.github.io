@@ -152,6 +152,31 @@ for (const clip of clips.journalism) {
   const media = clip[3] || {};
   clip[3] = { ...media, image, summary: [media.summary, credit && `Image: ${credit}`].filter(Boolean).join(' · ') };
 }
+const isResearchCommunication = ([, publication]) =>
+  publication === 'ISTA' || publication === 'Complexity Science Hub';
+
+clips.research = clips.journalism.filter(isResearchCommunication);
+clips.journalism = clips.journalism.filter(clip => !isResearchCommunication(clip));
+
+const printTab = document.getElementById('tab-print');
+const researchTab = printTab.cloneNode(false);
+researchTab.id = 'tab-research';
+researchTab.setAttribute('aria-controls', 'research');
+researchTab.textContent = 'Research Communications';
+printTab.after(researchTab);
+
+const printPanel = document.getElementById('print');
+const researchPanel = printPanel.cloneNode(false);
+researchPanel.id = 'research';
+researchPanel.setAttribute('aria-labelledby', 'tab-research');
+researchPanel.hidden = true;
+
+const researchGrid = document.createElement('ul');
+researchGrid.id = 'research-grid';
+researchGrid.className = 'story-grid';
+researchGrid.setAttribute('aria-label', 'Research communications clips');
+researchPanel.append(researchGrid);
+printPanel.after(researchPanel);
 
 // Optional fourth field: {image, imageAlt, video, poster, captions, captionLanguage, captionLabel, summary}.
 Object.entries(clips).forEach(([category, entries]) => {
