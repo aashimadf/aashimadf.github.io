@@ -1,330 +1,140 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Aashima Dogra-Freitag | Journalist, Editor and Author</title>
-  <style>
-    :root {
-      --paper: #f5efe5; --ink: #111111; --purple: #654380;
-      --outline: #b6a6c8; --tab-face: #eeebf1; --panel: #fffdfa;
-      --grid: #39ff14; --orange: #d65a00; --pink: #ff1493;
-      --rail-width: 4.5rem;
-      --charcoal: #1c1c1c;
-      --tab-hover: #eadfce;
-    }
-    * { box-sizing: border-box; }
-    html {
-      min-height: 100%; background-color: var(--paper);
-      background-image:
-        repeating-linear-gradient(0deg, transparent 0, transparent 99px, var(--grid) 99px, var(--grid) 100px),
-        repeating-linear-gradient(90deg, transparent 0, transparent 99px, var(--grid) 99px, var(--grid) 100px);
-      background-position: center top;
-    }
-    body {
-      position: relative; isolation: isolate; margin: 0 0 0 var(--rail-width);
-      padding: clamp(3rem, 9vw, 8rem) 1.5rem 4rem; color: var(--ink);
-      font: 1.15rem/1.65 Arial, Helvetica, sans-serif; -webkit-font-smoothing: antialiased;
-    }
-    main { max-width: 65rem; margin: 0 auto; }
-    body::before {
-      content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
-      background-image:
-        radial-gradient(ellipse at 18% 24%, rgba(255,255,255,.38), transparent 55%),
-        radial-gradient(ellipse at 82% 72%, rgba(177,145,105,.07), transparent 60%),
-        repeating-radial-gradient(circle at 23% 41%, rgba(94,71,42,.055) 0 .45px, transparent .7px 3px),
-        repeating-linear-gradient(117deg, rgba(255,255,255,.16) 0 1px, transparent 1px 5px);
-    }
-    h1 { font-size: clamp(2.4rem, 7vw, 4rem); font-weight: 500; letter-spacing: -.035em; line-height: 1.1; margin: 0; color: var(--pink); }
-    .header-line { display: flex; align-items: baseline; justify-content: space-between; gap: 1.5rem; }
-    .header-line h1 { min-width: 0; }
-    .header-location { flex: 0 0 auto; margin: 0; color: #000; font-size: 1rem; text-align: right; white-space: nowrap; }
-    header > p { color: #545454; margin-top: .75rem; }
-    h2 { font-size: 1.5rem; font-weight: 500; margin-top: 0; }
-    a { color: var(--purple); }
-    [hidden] { display: none !important; }
-    .menu-rail {
-      position: fixed; inset: 0 auto 0 0; z-index: 5; width: var(--rail-width);
-      height: 100dvh; display: flex; align-items: center; flex-direction: column;
-      padding: 1rem 0; border-right: 1px solid var(--ink); background: var(--paper);
-    }
-    .menu-rail-label {
-      margin: auto 0; writing-mode: vertical-rl; text-orientation: mixed;
-      text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; color: var(--ink);
-    }
-    .menu-toggle {
-      display: grid; flex: 0 0 auto; place-content: center; gap: 5px; width: 44px; height: 46px;
-      padding: 10px; border: 0; border-radius: 12px; background: transparent; cursor: pointer;
-    }
-    .menu-toggle span { display: block; width: 22px; height: 2px; background: var(--ink); border-radius: 2px; }
-    .menu-toggle:focus-visible, .side-menu button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
-    .side-menu {
-      position: fixed; inset: 0 auto 0 var(--rail-width); width: min(21rem, calc(100vw - var(--rail-width))); height: 100dvh;
-      max-height: none; max-width: none; margin: 0; padding: 1.5rem;
-      border: 0; border-right: 1px solid var(--ink); border-radius: 0 24px 24px 0; background: var(--paper); color: var(--ink);
-      box-shadow: 8px 0 30px rgba(0,0,0,.12); overflow-y: auto;
-    }
-    .side-menu::backdrop { background: rgba(0,0,0,.25); }
-    .menu-close { display: block; margin: 0 0 2rem auto; border: 0; border-radius: 12px; background: transparent; font: inherit; cursor: pointer; color: var(--ink); padding: .5rem; }
-    .menu-title { color: var(--pink); font-size: 1.4rem; line-height: 1.2; margin: 0 0 2rem; }
-    .side-menu nav { display: flex; flex-direction: column; }
-    .side-menu nav button {
-      text-align: left; font: inherit; font-size: 1rem; text-transform: uppercase; letter-spacing: .045em;
-      padding: 1rem 0; background: transparent; color: var(--orange); border: 0; border-top: 1px solid var(--outline); cursor: pointer;
-    }
-    .side-menu nav button:last-child { border-bottom: 1px solid var(--outline); }
-    .side-menu nav button:hover { color: var(--ink); }
-    .tabs { display: flex; gap: .5rem; }
-    .primary-tabs { flex-direction: row; flex-wrap: nowrap; width: 100%; margin: 2rem 0 2.5rem; overflow-x: auto; padding: .25rem; }
-    .tabs button {
-      position: relative; font: inherit; font-weight: 500; line-height: 1.35; text-align: left;
-      color: var(--ink); background: var(--tab-face); border: 1px solid var(--outline);
-      border-top: 3px solid var(--outline); border-radius: 14px;
-      padding: .65rem 1rem; cursor: pointer;
-    }
-    .primary-tabs button {
-      flex: 0 0 auto; white-space: nowrap; text-transform: uppercase; letter-spacing: .045em;
-      color: var(--ink); background: var(--paper); border-color: #c9c1b4;
-    }
-    .tabs button:hover { background: #e5dfec; }
-    .primary-tabs button:hover { background: var(--tab-hover); }
-    .tabs button[aria-selected="true"] { background: var(--panel); border-top-color: var(--purple); color: var(--ink); }
-    .primary-tabs button[aria-selected="true"] { color: var(--ink); background: var(--orange); border-color: var(--orange); }
-    .tabs button:focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; z-index: 1; }
-    section[role="tabpanel"] {
-      min-height: 15rem; padding: clamp(1.25rem, 4vw, 2.5rem); border: 1px solid var(--outline);
-      border-radius: 26px; background: var(--panel);
-    }
-    .subtabs { margin-top: 1.5rem; font-size: 1rem; flex-wrap: wrap; }
-    .subtabs button[aria-selected="true"] { z-index: 1; }
-    .subpanel { position: relative; margin-top: .75rem; border: 1px solid var(--outline); border-radius: 20px; padding: 1rem 1.25rem; }
-    .placeholder { color: #545454; }
-    .subpanel p { margin: .25rem 0; }
-    .story-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin: .5rem 0 1.5rem; padding: 0; list-style: none; }
-    .story-grid > li { min-width: 0; }
-    .story-card {
-      min-width: 0; width: 100%; aspect-ratio: 1; overflow: hidden;
-      background: var(--panel); border: 1px solid var(--outline); border-radius: 20px;
-      display: grid; grid-template-rows: minmax(0, 1fr) auto;
-    }
-    .story-image {
-      display: grid; place-items: center; width: 100%; height: 100%; min-height: 0;
-      border-bottom: 1px solid var(--outline); background: linear-gradient(135deg, #eee8dd, #f8f4ec);
-      color: #686052; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
-    }
-    img.story-image { display: block; object-fit: cover; }
-    video.story-image { display: block; object-fit: contain; background: #161616; }
-    video.story-image:focus-visible { outline: 2px solid var(--purple); outline-offset: -3px; }
-    .story-copy { min-width: 0; padding: .875rem; }
-    .story-copy .story-publication { color: var(--orange); text-transform: uppercase; letter-spacing: .08em; font-size: .65rem; line-height: 1.4; margin: 0 0 .35rem; }
-    .story-headline {
-      margin: 0 0 .4rem; font-size: 1rem; font-weight: 500; line-height: 1.3; overflow-wrap: anywhere;
-      display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-    }
-    .story-headline a { color: var(--ink); text-decoration-thickness: 1px; text-underline-offset: .18em; }
-    .story-headline a:hover { color: var(--orange); }
-    .story-headline a:focus-visible { outline: 2px solid var(--purple); outline-offset: -2px; }
-    .story-copy .story-summary { font-size: .8rem; color: #545454; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin: 0; }
-    .story-card.is-placeholder { border-style: dashed; }
-    .story-card.is-placeholder .story-headline { color: #6b655e; }
-    [role="tabpanel"]:focus-visible { outline: 2px solid var(--purple); outline-offset: 4px; }
-    main > section[role="tabpanel"] {
-      background: var(--charcoal); color: var(--paper); border-color: #444;
-      color-scheme: dark;
-    }
-    .subpanel { background: transparent; border-color: #555; }
-    .subtabs button { background: #2b2b2b; color: var(--paper); border-color: #555; }
-    .subtabs button:hover { background: #383838; }
-    .subtabs button[aria-selected="true"] {
-      background: var(--charcoal); color: var(--paper); border-top-color: var(--grid);
-    }
-    .subtabs button:focus-visible, main > section[role="tabpanel"]:focus-visible, .subpanel:focus-visible { outline-color: var(--grid); }
-    main > section[role="tabpanel"] > .placeholder { color: #c9c2b9; }
-    .subpanel > p > a { color: var(--paper); text-underline-offset: .2em; }
-    .subpanel > p > a:hover { color: var(--grid); }
-    .subpanel > p > a:focus-visible { outline: 2px solid var(--grid); outline-offset: 3px; }
-    .story-card { color: var(--ink); color-scheme: light; }
-    @media (max-width: 1050px) { .story-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    @media (max-width: 700px) { .story-grid { grid-template-columns: minmax(0, 1fr); gap: 1rem; } }
-    @media (max-width: 600px) {
-      :root { --rail-width: 3rem; }
-      body { padding: 3rem .75rem; }
-      .header-line { gap: .5rem; }
-      .header-line h1 { font-size: clamp(.8rem, 3.3vw, 1.5rem); white-space: nowrap; }
-      .header-location { font-size: clamp(.6rem, 1.8vw, .8rem); }
-      .primary-tabs { width: 100%; margin: 1.75rem 0 2rem; }
-      .tabs button { font-size: 1rem; }
-      section[role="tabpanel"], .subpanel { padding: .75rem; }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aashima Dogra-Freitag | Journalist, Editor and Author</title>
+<style>
+:root{--paper:#f5efe5;--ink:#111;--purple:#654380;--outline:#b6a6c8;--panel:#fffdfa;--grid:#39ff14;--orange:#d65a00;--pink:#ff1493;--rail:4.5rem}*{box-sizing:border-box}[hidden]{display:none!important}html{background:repeating-linear-gradient(0deg,transparent 0 99px,var(--grid) 99px 100px),repeating-linear-gradient(90deg,transparent 0 99px,var(--grid) 99px 100px),var(--paper);min-height:100%}body{margin:0 0 0 var(--rail);padding:clamp(3rem,9vw,8rem) 1.5rem 4rem;color:var(--ink);font:1.15rem/1.65 Arial,sans-serif}main{max-width:65rem;margin:auto}.header-line{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}h1{font-size:clamp(1.3rem,6vw,4rem);font-weight:500;line-height:1.1;margin:0;color:var(--pink)}h2{font-size:1.5rem;font-weight:500;margin-top:0}header>p{color:#545454}.location{white-space:nowrap;font-size:.85rem}.rail{position:fixed;inset:0 auto 0 0;width:var(--rail);background:var(--paper);border-right:1px solid;display:flex;align-items:center;flex-direction:column;padding:1rem 0}.rail span{margin:auto;writing-mode:vertical-rl;letter-spacing:.2em;text-transform:uppercase;font-size:.75rem}dialog{position:fixed;inset:0 auto 0 var(--rail);width:min(21rem,calc(100vw - var(--rail)));margin:0;height:100dvh;max-height:none;background:var(--paper);border:1px solid;border-radius:0 24px 24px 0;padding:1.5rem}dialog::backdrop{background:#0005}dialog nav{display:grid;gap:.5rem}.tabs{display:flex;gap:.5rem;overflow:auto;padding:.25rem;flex-wrap:wrap}.primary{margin:2rem 0 2.5rem}.primary button{text-transform:uppercase}.tabs button,dialog button,.rail button{font:inherit;cursor:pointer;border:1px solid var(--outline);border-radius:14px;padding:.5rem .85rem;background:var(--paper);color:var(--ink)}.rail button{padding:.25rem}.primary button[aria-selected=true]{background:var(--orange)}section[role=tabpanel]{background:#1c1c1c;color:var(--paper);border:1px solid #444;border-radius:26px;padding:clamp(1rem,4vw,2.5rem);min-height:15rem}.subtabs button{background:#2b2b2b;color:var(--paper)}.subtabs button[aria-selected=true]{border-top:3px solid var(--grid)}.subpanel{border:1px solid #555;border-radius:20px;padding:1rem;margin-top:.75rem}.story-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;list-style:none;padding:0}.story-card{background:var(--panel);color:var(--ink);border:1px solid var(--outline);border-radius:20px;padding:.875rem;height:100%;overflow-wrap:anywhere}.outlet{margin:0 0 .35rem;text-transform:uppercase;color:#a34300;letter-spacing:.08em;font-size:.7rem}.story-card h3{margin:0;font:500 1rem/1.35 Arial,sans-serif}a{color:inherit;text-underline-offset:.18em}a:hover{color:var(--orange)}:focus-visible{outline:2px solid var(--purple);outline-offset:3px}section :focus-visible{outline-color:var(--grid)}.placeholder{color:#c9c2b9}@media(max-width:1050px){.story-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.story-grid{grid-template-columns:1fr}}@media(max-width:600px){:root{--rail:3rem}body{padding:3rem .75rem}}
+</style>
 </head>
 <body>
-  <aside class="menu-rail" aria-label="Menu column">
-    <button type="button" class="menu-toggle" id="menu-toggle" aria-label="Open side menu" aria-controls="side-menu" aria-expanded="false"><span aria-hidden="true"></span><span aria-hidden="true"></span><span aria-hidden="true"></span></button>
-    <span class="menu-rail-label" aria-hidden="true">Menu</span>
-  </aside>
-  <dialog class="side-menu" id="side-menu" aria-labelledby="menu-title">
-    <button type="button" class="menu-close" id="menu-close" aria-label="Close side menu">Close ×</button>
-    <p class="menu-title" id="menu-title">Aashima Dogra-Freitag</p>
-    <nav aria-label="Side navigation">
-      <button type="button" data-tab="tab-reports">Clips</button>
-      <button type="button" data-tab="tab-art-science">Art x Science</button>
-      <button type="button" data-tab="tab-books">Books</button>
-      <button type="button" data-tab="tab-consultancy">Consult me</button>
-    </nav>
-  </dialog>
-  <main>
-    <header>
-      <div class="header-line">
-        <h1>Aashima Dogra-Freitag</h1>
-        <p class="header-location">Austria/India</p>
-      </div>
-      <p>Journalist, Editor and Author</p>
-    </header>
-    <div class="tabs primary-tabs" role="tablist" aria-label="Portfolio sections" aria-orientation="horizontal">
-      <button type="button" id="tab-reports" role="tab" aria-selected="true" aria-controls="reports">Clips</button>
-      <button type="button" id="tab-art-science" role="tab" aria-selected="false" aria-controls="art-science" tabindex="-1">Art x Science</button>
-      <button type="button" id="tab-books" role="tab" aria-selected="false" aria-controls="books" tabindex="-1">Books</button>
-      <button type="button" id="tab-consultancy" role="tab" aria-selected="false" aria-controls="consultancy" tabindex="-1">Consult me</button>
-    </div>
-    <section id="reports" role="tabpanel" aria-labelledby="tab-reports" tabindex="0">
-      <h2>Clips</h2>
-      <div class="tabs subtabs" role="tablist" aria-label="Clips sections" aria-orientation="horizontal">
-        <button type="button" id="tab-journalism" role="tab" aria-selected="true" aria-controls="journalism">Online</button>
-        <button type="button" id="tab-print" role="tab" aria-selected="false" aria-controls="print" tabindex="-1">Print</button>
-        <button type="button" id="tab-edited" role="tab" aria-selected="false" aria-controls="edited" tabindex="-1">Stories I've edited</button>
-      </div>
-      <div class="subpanel" id="journalism" role="tabpanel" aria-labelledby="tab-journalism" tabindex="0">
-        <ul class="story-grid" id="journalism-grid" aria-label="Online story previews"></ul>
-        <p><a href="https://aashima.contently.com/" target="_blank" rel="noopener noreferrer">Browse more journalism on my Contently portfolio</a></p>
-      </div>
-      <div class="subpanel" id="print" role="tabpanel" aria-labelledby="tab-print" tabindex="0" hidden>
-        <ul class="story-grid" id="print-grid" aria-label="Print story previews"></ul>
-        <h3>Print Portfolio from 2010–2012</h3>
-        <p>Find my print collection listed on Issuu in my Contently portfolio.</p>
-        <p><a href="https://aashima.contently.com/" target="_blank" rel="noopener noreferrer">Open Contently to view the print portfolio</a></p>
-      </div>
-      <div class="subpanel" id="edited" role="tabpanel" aria-labelledby="tab-edited" tabindex="0" hidden>
-        <ul class="story-grid" id="edited-grid" aria-label="Edited story previews"></ul>
-      </div>
-    </section>
-    <section id="art-science" role="tabpanel" aria-labelledby="tab-art-science" tabindex="0" hidden>
-      <h2>Art x Science</h2>
-      <p class="placeholder">Portfolio in progress.</p>
-    </section>
-    <section id="books" role="tabpanel" aria-labelledby="tab-books" tabindex="0" hidden>
-      <h2>Books</h2>
-      <p class="placeholder">Portfolio in progress.</p>
-    </section>
-    <section id="consultancy" role="tabpanel" aria-labelledby="tab-consultancy" tabindex="0" hidden>
-      <h2>Consult me</h2>
-      <p class="placeholder">Portfolio in progress.</p>
-    </section>
-  </main>
-  <script>
-    // Each story supports image (including GIF), or a direct video URL (MP4/WebM).
-    // Optional video fields: poster, captions (WebVTT), captionLanguage, captionLabel.
-    var stories = {
-      edited: [],
-      journalism: [{
-        headline: 'Why Are There So Few Women Scientists in India?',
-        publication: 'The India Forum',
-        url: 'https://www.theindiaforum.in/gender/towards-truly-inclusive-science-community-india?trk=article-ssr-frontend-pulse_little-text-block&utm_source=openai'
-      }],
-      print: []
-    };
-    function storyCard(story) {
-      var item = document.createElement('li');
-      var card = document.createElement('article');
-      card.className = 'story-card' + (story ? '' : ' is-placeholder');
-      var image;
-      if (story && story.video) {
-        image = document.createElement('video');
-        image.src = story.video;
-        image.controls = true;
-        image.playsInline = true;
-        image.preload = 'none';
-        image.setAttribute('aria-label', story.headline ? 'Video preview: ' + story.headline : 'Story video preview');
-        if (story.poster || story.image) image.poster = story.poster || story.image;
-        if (story.captions) {
-          var track = document.createElement('track');
-          track.kind = 'captions'; track.src = story.captions;
-          track.srclang = story.captionLanguage || 'en'; track.label = story.captionLabel || 'Captions';
-          image.appendChild(track);
-        }
-        var fallback = document.createElement('a');
-        fallback.href = story.video; fallback.textContent = 'Open video'; image.appendChild(fallback);
-        image.addEventListener('play', function () {
-          document.querySelectorAll('video.story-image').forEach(function (other) { if (other !== image) other.pause(); });
-        });
-      } else if (story && story.image) {
-        image = document.createElement('img'); image.src = story.image;
-        image.alt = story.imageAlt || ''; image.loading = 'lazy'; image.decoding = 'async';
-      } else {
-        image = document.createElement('div'); image.textContent = 'Image / GIF / video';
-      }
-      image.className = 'story-image'; card.appendChild(image);
-      var copy = document.createElement('div'); copy.className = 'story-copy';
-      var publication = document.createElement('p'); publication.className = 'story-publication';
-      publication.textContent = story && story.publication ? story.publication : 'Publication name'; copy.appendChild(publication);
-      var headline = document.createElement('h3'); headline.className = 'story-headline';
-      if (story && story.url) {
-        var link = document.createElement('a'); link.href = story.url; link.target = '_blank';
-        link.rel = 'noopener noreferrer'; link.textContent = story.headline; headline.appendChild(link);
-      } else { headline.textContent = story && story.headline ? story.headline : 'Story headline goes here'; }
-      if (story && story.headline) headline.title = story.headline;
-      copy.appendChild(headline);
-      var summary = document.createElement('p'); summary.className = 'story-summary';
-      summary.textContent = story && story.summary ? story.summary : 'One-line story description goes here.';
-      if (story && story.summary) summary.title = story.summary;
-      copy.appendChild(summary); card.appendChild(copy); item.appendChild(card); return item;
-    }
-    Object.keys(stories).forEach(function (category) {
-      var grid = document.getElementById(category + '-grid'); var entries = stories[category];
-      for (var i = 0; i < Math.max(6, entries.length); i++) grid.appendChild(storyCard(entries[i] || null));
-    });
-    document.querySelectorAll('[role="tablist"]').forEach(function (list) {
-      var tabs = Array.from(list.querySelectorAll('[role="tab"]'));
-      var vertical = list.getAttribute('aria-orientation') === 'vertical';
-      function activate(tab) {
-        document.querySelectorAll('video.story-image').forEach(function (video) { video.pause(); });
-        tabs.forEach(function (item) {
-          var selected = item === tab; item.setAttribute('aria-selected', String(selected));
-          item.tabIndex = selected ? 0 : -1;
-          document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;
-        });
-      }
-      tabs.forEach(function (tab, index) {
-        tab.addEventListener('click', function () { activate(tab); });
-        tab.addEventListener('keydown', function (event) {
-          var next;
-          if (event.key === (vertical ? 'ArrowDown' : 'ArrowRight')) next = (index + 1) % tabs.length;
-          else if (event.key === (vertical ? 'ArrowUp' : 'ArrowLeft')) next = (index - 1 + tabs.length) % tabs.length;
-          else if (event.key === 'Home') next = 0;
-          else if (event.key === 'End') next = tabs.length - 1;
-          else return;
-          event.preventDefault(); activate(tabs[next]); tabs[next].focus();
-        });
-      });
-    });
-    var menu = document.getElementById('side-menu');
-    var menuToggle = document.getElementById('menu-toggle');
-    menuToggle.addEventListener('click', function () {
-      menu.showModal(); menuToggle.setAttribute('aria-expanded', 'true');
-    });
-    document.getElementById('menu-close').addEventListener('click', function () { menu.close(); });
-    menu.addEventListener('close', function () { menuToggle.setAttribute('aria-expanded', 'false'); });
-    menu.addEventListener('click', function (event) {
-      if (event.target !== menu) return;
-      var rect = menu.getBoundingClientRect();
-      if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) menu.close();
-    });
-    menu.querySelectorAll('[data-tab]').forEach(function (button) {
-      button.addEventListener('click', function () {
-        var tab = document.getElementById(button.getAttribute('data-tab'));
-        tab.click(); menu.close(); tab.focus();
-      });
-    });
-  </script>
+<aside class="rail" aria-label="Menu column"><button id="menu-toggle" type="button" aria-label="Open side menu" aria-controls="side-menu" aria-expanded="false">☰</button><span aria-hidden="true">Menu</span></aside>
+<dialog id="side-menu" aria-labelledby="menu-title"><button id="menu-close" type="button">Close ×</button><p id="menu-title">Aashima Dogra-Freitag</p><nav aria-label="Side navigation"><button data-tab="tab-reports">Clips</button><button data-tab="tab-art-science">Art x Science</button><button data-tab="tab-books">Books</button><button data-tab="tab-consultancy">Consult me</button></nav></dialog>
+<main>
+<header><div class="header-line"><h1>Aashima Dogra-Freitag</h1><p class="location">Austria/India</p></div><p>Journalist, Editor and Author</p></header>
+<div class="tabs primary" role="tablist" aria-label="Portfolio sections"><button id="tab-reports" role="tab" aria-selected="true" aria-controls="reports">Clips</button><button id="tab-art-science" role="tab" aria-selected="false" aria-controls="art-science" tabindex="-1">Art x Science</button><button id="tab-books" role="tab" aria-selected="false" aria-controls="books" tabindex="-1">Books</button><button id="tab-consultancy" role="tab" aria-selected="false" aria-controls="consultancy" tabindex="-1">Consult me</button></div>
+<section id="reports" role="tabpanel" aria-labelledby="tab-reports" tabindex="0"><h2>Clips</h2>
+<div class="tabs subtabs" role="tablist" aria-label="Clips sections"><button id="tab-journalism" role="tab" aria-selected="true" aria-controls="journalism">Online</button><button id="tab-print" role="tab" aria-selected="false" aria-controls="print" tabindex="-1">Print</button><button id="tab-edited" role="tab" aria-selected="false" aria-controls="edited" tabindex="-1">Stories I've edited</button></div>
+<div class="subpanel" id="journalism" role="tabpanel" aria-labelledby="tab-journalism" tabindex="0"><ul class="story-grid" id="journalism-grid" aria-label="Online clips"></ul><p><a href="https://aashima.contently.com/">Browse more journalism on my Contently portfolio</a></p></div>
+<div class="subpanel" id="print" role="tabpanel" aria-labelledby="tab-print" tabindex="0" hidden><ul class="story-grid" id="print-grid" aria-label="Print clips"></ul></div>
+<div class="subpanel" id="edited" role="tabpanel" aria-labelledby="tab-edited" tabindex="0" hidden><p class="placeholder">Portfolio in progress.</p></div>
+</section>
+<section id="art-science" role="tabpanel" aria-labelledby="tab-art-science" tabindex="0" hidden><h2>Art x Science</h2><p class="placeholder">Portfolio in progress.</p></section>
+<section id="books" role="tabpanel" aria-labelledby="tab-books" tabindex="0" hidden><h2>Books</h2><ul class="story-grid" id="books-grid" aria-label="Books"></ul></section>
+<section id="consultancy" role="tabpanel" aria-labelledby="tab-consultancy" tabindex="0" hidden><h2>Consult me</h2><p class="placeholder">Portfolio in progress.</p></section>
+</main>
+<script>
+const clips = {
+ journalism: [
+ ['How to build a scientific India','Frontline','https://frontline.thehindu.com/science-and-technology/indian-education-freedom-reform/article71290931.ece'],
+ ['Falling Dominoes: India’s embarrassment of complexity and a way out','The Life of Science','https://thelifeofscience.com/2026/06/20/compexityindia/'],
+ ['रोहिणी गोडबोले यांची उच्च-ऊर्जापूर्ण विद्वत्ता','Research Matters','https://researchmatters.in/news/raohainai-gaodabaolae-yaancai-ucaca-urajaapauurana-vaidavatataa'],
+ ['Scientists of a new ilk','The Hindu','https://www.thehindu.com/education/scientists-of-a-new-ilk/article22479221.ece'],
+ ['Why Are There So Few Women Scientists in India?','The India Forum','https://www.theindiaforum.in/gender/towards-truly-inclusive-science-community-india'],
+ ['Artificial Intelligence as a Tool in Science','ISTA','https://ista.ac.at/en/news/artificial-intelligence-as-a-tool-in-science/'],
+ ['A Scientific Case for Self-Identification','ISTA','https://ista.ac.at/en/news/a-scientific-case-for-self-identification/'],
+ ['Urbasi — Season 5, Episode 1','The Life of Science','https://thelifeofscience.com/2020/07/24/urbasi_s5e1/'],
+ ['National Science Day and women in STEM','The Wire Science','https://science.thewire.in/the-sciences/national-science-day-women-in-stem-cv-raman-government/'],
+ ['Women scientists and the Shanti Swarup Bhatnagar Prize','The Indian Express','https://indianexpress.com/article/opinion/columns/shanti-swarup-bhatnagar-prize-women-scientists-csir-niscpr-8944404/'],
+ ['Making sense of scientific misconduct in India','The Life of Science','https://thelifeofscience.com/2021/09/11/making-sense-of-scientific-misconduct-in-india/'],
+ ['Three New NOMIS Fellows Join ISTA','ISTA','https://ista.ac.at/en/news/three-new-nomis-fellows-join-ista/'],
+ ['ISTA social post','ISTA on X','https://twitter.com/ISTAustria/status/1590020649845948417'],
+ ['Infosys Prize winner Kavita Singh','The Caravan','https://caravanmagazine.in/arts/infosys-prize-winner-kavita-singh'],
+ ['LIONESS Puts a Laser Focus on Tissue Imaging','ISTA','https://ista.ac.at/en/news/lioness-puts-a-laser-focus-on-tissue-imaging/'],
+ ['विज्ञान के क्षेत्र में…','Khabar Lahariya','https://khabarlahariya.org/%e0%a4%b5%e0%a4%bf%e0%a4%9c%e0%a5%8d%e0%a4%9e%e0%a4%be%e0%a4%a8-%e0%a4%95%e0%a5%87-%e0%a4%95%e0%a5%8d%e0%a4%b7%e0%a5%87%e0%a4%a4%e0%a5%8d%e0%a4%b0-%e0%a4%ae%e0%a5%87%e0%a4%82-%e0%a4%95%e0%a5%8d/'],
+ ['Proton Dominos Kick Off Life','ISTA','https://ista.ac.at/en/news/proton-dominos-kick-off-life/'],
+ ['How to Walk on Water','ISTA','https://ista.ac.at/en/news/how-to-walk-on-water/'],
+ ['India’s women in science and their struggle','The Indian Express','https://indianexpress.com/article/explained/indias-women-in-science-and-their-struggle-8619055/'],
+ ['Does Staying Informed Help Us Cooperate?','ISTA','https://ista.ac.at/en/news/does-staying-informed-help-us-cooperate/'],
+ ['A new book on discrimination against women scientists in Indian labs','Scroll.in','https://scroll.in/article/1048177/a-new-book-examines-the-many-forms-of-discrimination-that-women-scientists-face-in-indian-labs'],
+ ['Why math and the humanities must be linked','ThePrint','https://theprint.in/science/math-humanities-must-be-linked-as-before-world-war-ii-infosys-science-prize-winner-says/189581/'],
+ ['Do No Trash: A new mantra for a plastic-free Dehradun','European Changemakers','https://europeanchangemakers.org/stories/do-no-trash-a-new-mantra-for-a-plastic-free-dehradun/'],
+ ['She Science','Economic & Political Weekly','https://www.epw.in/journal/2016/22/web-exclusives/she-science.html'],
+ ['Call it by its name: fossil gas. And say nej tak.','The Movement Hub','https://www.themovementhub.org/stories/call-it-by-its-name-fossil-gas-and-say-nej-tak/'],
+ ['Read the Nature clip','Nature','https://www.nature.com/articles/d41586-018-05382-9'],
+ ['Archana Lakhani and cold magnetic materials','The Wire','https://thewire.in/gender/archana-lakhani-cold-magnetic-materials'],
+ ['Srubabati Goswami and neutrino research','The Wire','https://thewire.in/science/srubabati-goswami-neutrino-ino-dino-kamiokande-prl'],
+ ['Archaeology in Gujarat and the Indus Valley','The Wire','https://thewire.in/history/archaeology-gujarat-indus-valley'],
+ ['An economist who helps women help themselves','The Wire','https://thewire.in/science/an-economist-who-helps-women-help-themselves'],
+ ['Cell biology, art, and mitochondria','The Wire','https://thewire.in/science/cell-biology-art-mitochondria-women-stem'],
+ ['What will it take for science in India to have its #MeToo movement?','The Wire','https://thewire.in/the-sciences/what-will-it-take-for-science-in-india-to-have-its-metoo-movement'],
+ ['Women in STEM and harassment at IIT','The Wire','https://thewire.in/gender/women-stem-harassment-iit'],
+ ['Sandhya Vishweswariah on research and the gender gap','Firstpost','https://www.firstpost.com/living/women-in-science-sandhya-vishweswariah-talks-about-her-research-the-gender-gap-4419511.html'],
+ ['Through a feminist lens','The Hindu','https://www.thehindu.com/education/through-a-feminist-lens/article23863324.ece'],
+ ['Tribal people speak out against Chinese-funded dam in Ethiopia','Dialogue Earth','https://dialogue.earth/en/energy/5199-tribal-people-speak-out-against-chinese-funded-dam-in-ethiopia/'],
+ ['Falling dominoes: Embarrassment of complexity and a way out','Frontline','https://frontline.thehindu.com/science-and-technology/complexity-science-india-essay/article71121833.ece'],
+ ['Antimicrobial resistance in India','Science','https://doi.org/10.1126/science.aee7889'],
+ ['Through the Eyes—and Lens—of a Journalist','Complexity Science Hub','https://csh.ac.at/news/through-the-eyes-and-lens-of-a-journalist/'],
+ ['Postcolonial theory has a Hindutva problem','Frontline','https://frontline.thehindu.com/books/modern-science-hindutva-postcolonial-theory-meera-nanda/article69795241.ece'],
+ ['IITs were, and still are, a very, very male-dominated environment: Ravinder Kaur','Frontline','https://frontline.thehindu.com/social-issues/gender/gender-equity-iit-delhi-ravinder-kaur-stem-transformation/article69273300.ece'],
+ ['The high-energetic wisdom of Rohini Godbole','The Life of Science','https://thelifeofscience.com/2024/11/12/rohini-godbole/'],
+ ['Retiring the idle ‘women in science’ narratives','The Life of Science','https://thelifeofscience.com/2024/10/15/retiring-the-idle-women-in-science-narratives/'],
+ ['Will SWATI break old habits?','The Indian Express','https://indianexpress.com/article/opinion/launched-on-international-day-for-girls-and-women-in-science-will-swati-break-old-habits-9154415/'],
+ ['ISTA social post','ISTA on X','https://twitter.com/ISTAustria/status/1572616922872614917'],
+ ['Only two kinds of women can survive in science: the rebels and the ones with support','ThePrint','https://theprint.in/pageturner/only-two-kinds-of-women-can-survive-in-science-the-rebels-and-the-ones-with-support/1532181/'],
+ ['The woman scientist behind India’s proposed neutrino observatory','Quartz','https://qz.com/india/1695846/the-woman-scientist-behind-indias-proposed-neutrino-observatory'],
+ ['Imposter Particles Revealed and Explained','ISTA','https://ista.ac.at/en/news/imposter-particles-revealed-and-explained/'],
+ ['Sandra Siegert Promoted to Professor','ISTA','https://ista.ac.at/en/news/sandra-siegert-promoted-to-professor/'],
+ ['ISTA Researchers Are Awarded ERC Starting Grants','ISTA','https://ista.ac.at/en/news/ista-researchers-are-awarded-erc-starting-grants/'],
+ ['ERC Synergy Grant to Investigate PushingCell','ISTA','https://ista.ac.at/en/news/erc-synergy-grant-to-investigate-pushingcell/'],
+ ['MorphOMICS: Revealing the Hidden Meaning of Microglia Shape','ISTA','https://ista.ac.at/en/news/morphomics-revealing-the-hidden-meaning-of-microglia-shape/'],
+ ['Indian women in science before and during the pandemic','HuffPost','https://www.huffpost.com/entry/indian-women-in-science-struggled-even-before-the-pandemic-now-things-are-much-worse_n_5f7dc25ec5b60c6bcc652213'],
+ ['Unfurling an Out and Proud Science','ISTA','https://ista.ac.at/en/news/unfurling-an-out-and-proud-science/'],
+ ['Anđela Šarić Wins Vallee Scholars Award','ISTA','https://ista.ac.at/en/news/andela-saric-wins-vallee-scholars-award/'],
+ ['Does India have a women in science problem?','The Sandip Roy Show · The Indian Express','https://indianexpress.com/audio/the-sandip-roy-show/does-india-have-a-women-in-science-problem-ft-aashima-dogra-and-nandita-jayaraj/8943654/'],
+ ['CMC podcast','The Life of Science','https://thelifeofscience.com/2022/02/17/cmcpodcast/'],
+ ['Young climate activists demanding their future are not demoralised','The Movement Hub','https://www.themovementhub.org/stories/young-climate-activists-demanding-their-future-are-not-demoralised/'],
+ ['Scientists are not always bearded men in dusty laboratories','Editage Insights','https://www.editage.com/insights/scientists-are-not-always-bearded-men-in-dusty-laboratories-the-life-of-science'],
+ ['Indian science and gender bias: Nothing scientific here','The Indian Express','https://indianexpress.com/article/gender/indian-science-and-gender-bias-nothing-scientific-here-5097171/'],
+ ['वनिता — Khabar Lahariya','Khabar Lahariya','https://khabarlahariya.org/%e0%a4%b5%e0%a4%a8%e0%a4%bf%e0%a4%a4%e0%a4%be-%e0%a4%b5%e0%a5%8d%e0%a4%af%e0%a4%b0%e0%a5%8d%e0%a4%a5-%e0%a4%95%e0%a5%8b-%e0%a4%b5%e0%a5%8d%e0%a4%af%e0%a4%b0%e0%a5%8d%e0%a4%a5-%e0%a4%a8%e0%a4%b9/'],
+ ['Women in science: Patriarchy, leaky pipelines and the two-body problem','Naturejobs','http://blogs.nature.com/naturejobs/2018/06/05/women-in-science-patriarchy-leaky-pipelines-and-the-two-body-problem/'],
+ ['Infosys Prizes announced: Three women is not enough','The Wire','https://thewire.in/gender/infosys-prizes-announced-three-women-not-enough'],
+ ['The human brain, fMRI, autism and dyslexia','The Wire','https://thewire.in/gender/human-brain-fmri-autism-dyslexia'],
+ ['These women are on a quest to save mandarins','The Wire','https://thewire.in/science/these-women-are-on-a-quest-to-save-mandarins'],
+ ['Kuljeet, planetary science and a box of pre-solar grains','The Wire','https://thewire.in/gender/kuljeet-planetary-scientist-her-box-of-pre-solar-grains'],
+ ['Meet the only woman to ever hold the position of a director at BHU','The Wire','https://thewire.in/science/meet-the-only-woman-to-ever-hold-the-position-of-a-director-at-bhu'],
+ ['Ramadevi and the veterinary school at Banaras Hindu University','YourStory','https://yourstory.com/2018/02/women-science-ramadevi-left-india-greener-pastures-return-set-vet-school-banaras-hindu-university'],
+ ['Mars One and space radiation','Space.com','https://www.space.com/21813-mars-one-colony-space-radiation.html']
+ ],
+ print: [['Print Portfolio from 2010–2012','Issuu','https://issuu.com/aashimadogra']],
+ books: [
+ ['Lab Hopping','Penguin','https://www.penguin.co.in/book/lab-hopping/'],
+ ['Fly in Space','StoryWeaver','https://storyweaver.org.in/stories/29549-fly-in-space'],
+ ['31 Fantastic Adventures in Science','Amazon India','https://www.amazon.in/31-Fantastic-Adventures-Science-Scientists/dp/0143445685']
+ ]
+};
+// Optional fourth field: {image, imageAlt, video, poster, captions, captionLanguage, captionLabel, summary}.
+Object.entries(clips).forEach(([category, entries]) => {
+ const grid = document.getElementById(category + '-grid');
+ entries.forEach(([headline, publication, url, media = {}]) => {
+  const item = document.createElement('li');
+  const card = document.createElement('article'); card.className = 'story-card';
+  if (media.video) {
+   const video = document.createElement('video'); video.src = media.video; video.controls = true; video.playsInline = true; video.preload = 'none'; video.style.maxWidth = '100%'; video.setAttribute('aria-label', 'Video preview: ' + headline);
+   if (media.poster || media.image) video.poster = media.poster || media.image;
+   if (media.captions) {const track = document.createElement('track'); track.kind = 'captions'; track.src = media.captions; track.srclang = media.captionLanguage || 'en'; track.label = media.captionLabel || 'Captions'; video.append(track);}
+   video.addEventListener('play', () => document.querySelectorAll('video').forEach(other => {if(other !== video) other.pause();})); card.append(video);
+  } else if (media.image) {const img = document.createElement('img'); img.src = media.image; img.alt = media.imageAlt || ''; img.loading = 'lazy'; img.style.maxWidth = '100%'; card.append(img);}
+  const outlet = document.createElement('p'); outlet.className = 'outlet'; outlet.textContent = publication;
+  const title = document.createElement('h3'); const link = document.createElement('a'); link.href = url; link.textContent = headline; link.target = '_blank'; link.rel = 'noopener noreferrer';
+  title.append(link); card.append(outlet, title); if (media.summary) {const summary = document.createElement('p'); summary.textContent = media.summary; card.append(summary);} item.append(card); grid.append(item);
+ });
+});
+document.querySelectorAll('[role="tablist"]').forEach(list => {
+ const tabs = Array.from(list.querySelectorAll('[role="tab"]'));
+ function activate(tab) {document.querySelectorAll('video').forEach(video => video.pause()); tabs.forEach(item => {const selected = item === tab; item.setAttribute('aria-selected', String(selected)); item.tabIndex = selected ? 0 : -1; document.getElementById(item.getAttribute('aria-controls')).hidden = !selected;});}
+ tabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => activate(tab));
+  tab.addEventListener('keydown', event => {const next = {ArrowRight:(index+1)%tabs.length,ArrowLeft:(index-1+tabs.length)%tabs.length,Home:0,End:tabs.length-1}[event.key]; if (!Number.isInteger(next)) return; event.preventDefault(); activate(tabs[next]); tabs[next].focus();});
+ });
+});
+const menu = document.getElementById('side-menu'); const toggle = document.getElementById('menu-toggle');
+toggle.addEventListener('click', () => {menu.showModal(); toggle.setAttribute('aria-expanded','true');});
+document.getElementById('menu-close').addEventListener('click', () => menu.close());
+menu.addEventListener('close', () => toggle.setAttribute('aria-expanded','false'));
+menu.addEventListener('click', event => {if (event.target !== menu) return; const rect = menu.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) menu.close();});
+menu.querySelectorAll('[data-tab]').forEach(button => button.addEventListener('click', () => {const tab = document.getElementById(button.dataset.tab); menu.close(); tab.click(); tab.focus();}));
+</script>
 </body>
 </html>
