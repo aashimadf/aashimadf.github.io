@@ -104,7 +104,32 @@ const clips = {
  ['Fly in Space','StoryWeaver','https://storyweaver.org.in/stories/29549-fly-in-space'],
  ['31 Fantastic Adventures in Science','Amazon India','https://www.amazon.in/31-Fantastic-Adventures-Science-Scientists/dp/0143445685']
  ]
+};const publicationImages = {
+  'a-scientific-case-for-self-identification': ['https://ista.ac.at/wp-content/uploads/2023/06/NonbinarySexGender02_V1.jpg', 'Unsplash'],
+  'urbasi_s5e1': ['https://thelifeofscience.com/wp-content/uploads/2020/07/Urbasi-01-e1595588576709.png', 'Ipsa Jain, using a photograph from Urbasi'],
+  'three-new-nomis-fellows-join-ista': ['https://ista.ac.at/wp-content/uploads/2022/12/Image1_Group-1440x1080.jpg', 'ISTA'],
+  'making-sense-of-scientific-misconduct-in-india': ['https://thelifeofscience.com/wp-content/uploads/2021/09/feat.jpg'],
+  'lioness-puts-a-laser-focus-on-tissue-imaging': ['https://ista.ac.at/wp-content/uploads/2023/07/LionessImage3cPeterRigaud_V1.jpg', 'Peter Rigaud / ISTA'],
+  'infosys-prize-winner-kavita-singh': ['https://lh3.googleusercontent.com/KLGqziLeRQiIJsO3rTwgeWeHFGF8XIL89jKjIHe7UfgNNvdIiQDfaRbtAKMMfWZd1aHjmiqNhy71QUr-tjIIyuYdcA=s320-rw', 'Shahid Tantray for The Caravan'],
+  'proton-dominos-kick-off-life': ['https://ista.ac.at/wp-content/uploads/2022/12/Image1.jpeg', 'Leonid Sazanov / ISTA'],
+  'how-to-walk-on-water': ['https://ista.ac.at/wp-content/uploads/2023/03/01-1440x910.jpg', 'ISTA'],
+  'does-staying-informed-help-us-cooperate': ['https://ista.ac.at/wp-content/uploads/2023/07/Professor-Krishnendu-Chatterjee-1-c-ISTA_V1.jpg', 'ISTA'],
+  'imposter-particles-revealed-and-explained': ['https://ista.ac.at/wp-content/uploads/2022/12/Image_1.jpg', 'ISTA'],
+  'sandra-siegert-promoted-to-professor': ['https://ista.ac.at/wp-content/uploads/2023/09/Image-3_Sandra-Siegert_cPeter-Rigaud_V1-960x1440.jpg', 'Peter Rigaud / ISTA'],
+  'ista-researchers-are-awarded-erc-starting-grants': ['https://ista.ac.at/wp-content/uploads/2022/11/Image1_ERC_STG-1440x755.jpeg', 'ISTA'],
+  'erc-synergy-grant-to-investigate-pushingcell': ['https://ista.ac.at/wp-content/uploads/2022/12/Image2-1440x756.jpg', 'ISTA; photos supplied by the scientists'],
+  'unfurling-an-out-and-proud-science': ['https://ista.ac.at/wp-content/uploads/2023/06/PrideFlag-1440x914.png', 'Flag design by Valentino Vecchietti'],
+  'andela-saric-wins-vallee-scholars-award': ['https://ista.ac.at/wp-content/uploads/2022/09/Andela-Saric.jpg', 'ISTA']
 };
+
+for (const clip of clips.journalism) {
+  const slug = new URL(clip[2]).pathname.split('/').filter(Boolean).pop();
+  if (!Object.hasOwn(publicationImages, slug) || clip[3]?.image) continue;
+  const [image, credit] = publicationImages[slug];
+  const media = clip[3] || {};
+  clip[3] = { ...media, image, summary: [media.summary, credit && `Image: ${credit}`].filter(Boolean).join(' · ') };
+}
+
 // Optional fourth field: {image, imageAlt, video, poster, captions, captionLanguage, captionLabel, summary}.
 Object.entries(clips).forEach(([category, entries]) => {
  const grid = document.getElementById(category + '-grid');
